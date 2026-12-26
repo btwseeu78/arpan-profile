@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-labelledby="t d">
+<title id="t">k8s-ops: every deployment gets checked</title>
+<desc id="d">Animation. Argo CD syncs a new version, one pod fails, Argo Events notices, the gateway claims a sandbox, the agent polls and gathers evidence, and a card with the cause goes to Discord. Nothing is rolled back.</desc>
+<style>
+/* 30s loop, six scenes of 5s. --d is when a thing appears, minus 30s. --t shifts the whole clock (for screenshots). */
+text{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;fill:#fff}
+.mono{font-family:Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:19px;white-space:pre}
+.dark text,text.dark{fill:#14213d}
+.h{font-size:36px;font-weight:700}.cap{font-size:23px;font-weight:700}.sub{font-size:19px}.st{font-size:18px;text-anchor:middle}
+.s,.i{animation:30s linear infinite both;animation-delay:calc(var(--d) - var(--t,0s))}
+.s{opacity:0;animation-name:scene}.last{opacity:1}
+.i{animation-name:item}
+.go{animation:go 30s ease-in-out infinite both;animation-delay:calc(0s - var(--t,0s));transform:translateX(620px)}
+.fill{animation:fill 30s ease-in-out infinite both;animation-delay:calc(0s - var(--t,0s));transform-origin:90px 0}
+@keyframes scene{0%{opacity:0}1.2%,15.6%{opacity:1}16.6%,100%{opacity:0}}
+@keyframes item{0%{opacity:0;transform:translateY(10px)}1.2%,17%{opacity:1;transform:none}17.1%,100%{opacity:0;transform:none}}
+@keyframes go{0%,14.5%{transform:translateX(0)}17.5%,31%{transform:translateX(124px)}34%,47.7%{transform:translateX(248px)}50.7%,64.3%{transform:translateX(372px)}67.3%,81%{transform:translateX(496px)}84%,99%{transform:translateX(620px)}100%{transform:translateX(0)}}
+@keyframes fill{0%,14.5%{transform:scaleX(0)}17.5%,31%{transform:scaleX(.2)}34%,47.7%{transform:scaleX(.4)}50.7%,64.3%{transform:scaleX(.6)}67.3%,81%{transform:scaleX(.8)}84%,99%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){.s,.i,.go,.fill{animation:none}}
+</style>
+<rect width="800" height="560" rx="18" fill="#2457c9"/>
+<path d="M0 224H800V542a18 18 0 0 1-18 18H18a18 18 0 0 1-18-18Z" fill="#1b469f"/>
+<text class="h" x="40" y="62">Every deployment gets checked</text>
+
+<!-- the line -->
+<rect x="90" y="124" width="620" height="12" fill="#6f95e6"/>
+<rect class="fill" x="90" y="124" width="620" height="12" fill="#ffd23f"/>
+<g fill="#2457c9" stroke="#fff" stroke-width="5"><circle cx="90" cy="130" r="13"/><circle cx="214" cy="130" r="13"/><circle cx="338" cy="130" r="13"/><circle cx="462" cy="130" r="13"/><circle cx="586" cy="130" r="13"/><circle cx="710" cy="130" r="13"/></g>
+<circle class="go" cx="90" cy="130" r="17" fill="#ffd23f" stroke="#14213d" stroke-width="4"/>
+<text class="st" x="90" y="180">Argo CD</text><text class="st" x="214" y="180">Kubernetes</text><text class="st" x="338" y="180">Argo Events</text><text class="st" x="462" y="180">Gateway</text><text class="st" x="586" y="180">Sandbox</text><text class="st" x="710" y="180">Discord</text>
+
+<!-- 1 Argo CD -->
+<g class="s" style="--d:-30s">
+<text class="cap" x="40" y="272">Argo CD syncs a new version</text>
+<g class="dark"><rect x="40" y="304" width="720" height="172" rx="12" fill="#fff"/>
+<text class="mono" x="66" y="346">kind: Deployment</text><text class="mono" x="66" y="378">name: checkout</text>
+<g class="i" style="--d:-29s"><rect x="40" y="394" width="720" height="32" fill="#ffd9d6"/><text class="mono" x="66" y="417">- image: shop/checkout:1.4</text></g>
+<g class="i" style="--d:-28.2s"><rect x="40" y="428" width="720" height="32" fill="#cdf3dc"/><text class="mono" x="66" y="451">+ image: shop/checkout:1.5</text></g></g>
+</g>
+
+<!-- 2 Kubernetes -->
+<g class="s" style="--d:-25s">
+<text class="cap" x="40" y="272">The rollout starts, and a new pod keeps crashing</text>
+<g stroke="#fff" stroke-width="4" stroke-linejoin="round" fill="#4f7fe0">
+<path id="p" d="M150 312l72 34v78l-72 38-72-38v-78Z"/><path d="M400 312l72 34v78l-72 38-72-38v-78Z"/><path d="M650 312l72 34v78l-72 38-72-38v-78Z"/></g>
+<g class="i" style="--d:-23.2s"><path d="M650 312l72 34v78l-72 38-72-38v-78Z" fill="#e5383b" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></g>
+<g text-anchor="middle" font-size="26" font-weight="700"><text x="150" y="396">1.4</text><text x="400" y="396">1.4</text><text x="650" y="396">1.5</text></g>
+<g class="sub" text-anchor="middle"><text x="150" y="500">Running</text><text x="400" y="500">Running</text><g class="i" style="--d:-23.2s"><text x="650" y="500">CrashLoopBackOff</text></g></g>
+</g>
+
+<!-- 3 Argo Events -->
+<g class="s" style="--d:-20s">
+<text class="cap" x="40" y="272">Argo Events sees that the pod template changed</text>
+<g class="dark"><rect x="40" y="304" width="720" height="172" rx="12" fill="#fff"/>
+<text class="mono" x="66" y="350" font-weight="700">POST /check</text>
+<g class="i" style="--d:-19s"><text class="mono" x="66" y="386">namespace: shop</text><text class="mono" x="66" y="416">workload:  deployment/checkout</text></g>
+<g class="i" style="--d:-17.6s"><rect x="600" y="368" width="134" height="48" rx="24" fill="#14213d"/><text x="667" y="399" text-anchor="middle" font-size="20" font-weight="700" style="fill:#fff">202</text></g></g>
+<text class="sub" x="40" y="516">Scaling or status updates don’t trigger a check.</text>
+</g>
+
+<!-- 4 Gateway -->
+<g class="s" style="--d:-15s">
+<text class="cap" x="40" y="272">The gateway claims a sandbox from the warm pool</text>
+<g fill="none" stroke="#8fb0f2" stroke-width="4" stroke-dasharray="10 8"><rect x="40" y="312" width="220" height="150" rx="12"/><rect x="290" y="312" width="220" height="150" rx="12"/><rect x="540" y="312" width="220" height="150" rx="12"/></g>
+<g class="sub" text-anchor="middle"><text x="400" y="394">warm</text><text x="650" y="394">warm</text></g>
+<g class="i" style="--d:-13.8s"><rect x="40" y="312" width="220" height="150" rx="12" fill="#ffd23f"/><g class="dark" text-anchor="middle"><text x="150" y="380" font-size="22" font-weight="700">claimed</text><text class="sub" x="150" y="410">for checkout</text></g></g>
+<text class="sub" x="40" y="516">One sandbox per check. It is deleted afterwards.</text>
+</g>
+
+<!-- 5 Sandbox -->
+<g class="s" style="--d:-10s">
+<text class="cap" x="40" y="272">The agent waits up to 10 minutes, then finds out why</text>
+<text class="sub" x="40" y="322">Healthy?</text>
+<g fill="#e5383b" stroke="#fff" stroke-width="3">
+<g class="i" style="--d:-9.6s"><circle cx="150" cy="316" r="13"/></g><g class="i" style="--d:-9.3s"><circle cx="192" cy="316" r="13"/></g><g class="i" style="--d:-9s"><circle cx="234" cy="316" r="13"/></g><g class="i" style="--d:-8.7s"><circle cx="276" cy="316" r="13"/></g><g class="i" style="--d:-8.4s"><circle cx="318" cy="316" r="13"/></g></g>
+<text class="sub" x="348" y="322">checked every 30 seconds</text>
+<g class="dark"><rect x="40" y="350" width="720" height="136" rx="12" fill="#fff"/>
+<g class="i" style="--d:-7.9s"><text class="mono" x="66" y="388">describe  Back-off restarting container</text></g>
+<g class="i" style="--d:-7.3s"><text class="mono" x="66" y="424">events    BackOff (x6)</text></g>
+<g class="i" style="--d:-6.7s"><text class="mono" x="66" y="460">logs      DATABASE_URL is not set</text></g></g>
+<text class="sub" x="40" y="524">Kubernetes decides pass or fail. The AI only explains.</text>
+</g>
+
+<!-- 6 Discord -->
+<g class="s last" style="--d:-5s">
+<text class="cap" x="40" y="272">You get the cause, and you decide what to do</text>
+<g class="dark"><rect x="40" y="298" width="720" height="190" rx="12" fill="#fff"/><path d="M52 298H54V488H52a12 12 0 0 1-12-12V310a12 12 0 0 1 12-12Z" fill="#e5383b"/>
+<text x="78" y="336" font-size="23" font-weight="700">checkout: not healthy after the update</text>
+<g class="i" style="--d:-4.4s"><text class="sub" x="78" y="372">Version 1.5 needs DATABASE_URL, which is not set.</text></g>
+<g class="i" style="--d:-3.8s"><text class="sub" x="78" y="418" font-weight="700">Suggested fix (AI, not applied)</text><text class="sub" x="78" y="446">Add DATABASE_URL to the Deployment’s env.</text></g></g>
+<text class="sub" x="40" y="524">If the app is healthy: no AI call and no message.</text>
+</g>
+</svg>

@@ -177,3 +177,11 @@
   color: var(--md-primary-fg-color);
   margin-bottom: 0.5rem;
 }
+
+/* Featured project animation */
+.project-animation {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1rem 0;
+}

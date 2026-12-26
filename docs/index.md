@@ -215,6 +215,23 @@ Senior Platform Engineer with **9 years of experience** architecting and operati
 
 ---
 
+## 🤖 Featured Project: k8s-ops
+
+An AI agent that checks every Deployment, StatefulSet and DaemonSet after it changes. If the app doesn't become healthy, it gathers the evidence, explains the cause and sends a card. It never rolls back or restarts anything.
+
+![Animation of k8s-ops: Argo CD syncs a new version, a pod crashes, Argo Events calls the gateway, a sandboxed agent finds the cause, and a card goes to Discord](assets/images/k8s-ops.svg){ .project-animation }
+
+<div>
+  <span class="tag-pill primary">Kubernetes</span>
+  <span class="tag-pill primary">Argo CD &amp; Argo Events</span>
+  <span class="tag-pill primary">AI agents (DSPy)</span>
+  <span class="tag-pill">Python</span>
+  <span class="tag-pill">Helm</span>
+  <span class="tag-pill">Sandboxed execution</span>
+</div>
+
+---
+
 ## 🌟 Open Source & CNCF Contributions
 
 Active open-source contributor to Kubernetes ecosystem projects, CNCF tooling, and author of developer utilities:
