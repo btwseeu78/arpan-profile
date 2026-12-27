@@ -12,7 +12,7 @@ const skills = (await getCollection('skills')).sort(byOrder);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const url = new URL(`${base}/`, Astro.site).href;
 const title = 'Arpan Chatterjee | Senior Platform Engineer';
-const description = 'Senior Platform Engineer with 9 years of experience architecting and operating enterprise-scale Kubernetes platforms, cloud infrastructure, and GitOps delivery pipelines.';
+const description = 'Senior Platform Engineer with 10 years of experience, now at Accenture working on cloud migration, Kubernetes platforms and AI-based automation.';
 const email = 'arpan.b.chatterjee@gmail.com';
 const linkedIn = 'https://linkedin.com/in/arpan-chatterjee-85479880';
 
@@ -72,8 +72,8 @@ for (let y = Math.ceil(first); y <= today - 0.75; y += 2) ticks.push({ year: y, 
         <div class="container">
           <div>
             <h1>I’m Arpan.<br />I build and run Kubernetes platforms</h1>
-            <p class="lead">I’m a senior platform engineer in Kolkata. I help teams run fault-tolerant platforms that stay up when something breaks, and move their services from on-premises to the cloud.</p>
-            <p class="lead">Day to day, I automate releases, make failures quick to trace, build self-service tools for developers, and keep security tight and cloud costs down.</p>
+            <p class="lead">I’m a senior platform engineer in Kolkata, working on migration and automation at Accenture. I help teams run fault-tolerant platforms that stay up when something breaks, and move their services from on-premises to the cloud.</p>
+            <p class="lead">Day to day, I automate releases and routine operations, more and more with AI. I also make failures quick to trace, build self-service tools for developers, and keep security tight and cloud costs down.</p>
             <div class="actions">
               <a class="btn" href={`mailto:${email}`}>Email me</a>
               <a class="btn btn--quiet" href={linkedIn}>Resume on LinkedIn</a>
@@ -84,7 +84,7 @@ for (let y = Math.ceil(first); y <= today - 0.75; y += 2) ticks.push({ year: y, 
               {bars.map((job) => (
                 <li>
                   <p><strong>{job.short}</strong> <span>{job.role}</span></p>
-                  <div class="track" aria-hidden="true"><div class:list={['bar', { current: !job.end }]} style={`margin-left:${job.left}%;width:${job.width}%`} /></div>
+                  <div class="track" aria-hidden="true"><div class:list={['bar', { current: !job.end }]} style={`margin-left:min(${job.left}%, 100% - 0.5rem);width:max(${job.width}%, 0.5rem)`} /></div>
                   <span class="visually-hidden">{job.dates}</span>
                 </li>
               ))}
@@ -96,7 +96,7 @@ for (let y = Math.ceil(first); y <= today - 0.75; y += 2) ticks.push({ year: y, 
 
       <section class="scale" aria-labelledby="scale-title">
         <div class="container">
-          <h2 id="scale-title">What I run at Renault Nissan</h2>
+          <h2 id="scale-title">The platform I ran at Renault Nissan</h2>
           <dl class="figures">
             <div><dt>GKE clusters</dt><dd>35</dd></div>
             <div><dt>projects on the platform</dt><dd>200+</dd></div>
@@ -117,7 +117,7 @@ for (let y = Math.ceil(first); y <= today - 0.75; y += 2) ticks.push({ year: y, 
 
       <section class="sheet" id="work" aria-labelledby="work-title">
         <div class="container">
-          <h2 id="work-title">9+ years across five employers</h2>
+          <h2 id="work-title">10 years across five employers</h2>
           <p class="intro">The full history is also in <a href={linkedIn}>my resume on LinkedIn</a>.</p>
           <div class="jobs">
             {work.map(({ data }) => (
@@ -135,7 +135,7 @@ for (let y = Math.ceil(first); y <= today - 0.75; y += 2) ticks.push({ year: y, 
                     </dl>
                   )}
                   <details>
-                    <summary>What I did at {data.short}</summary>
+                    <summary>{data.end ? 'What I did' : 'What I do'} at {data.short}</summary>
                     <ul>{data.details.map((d) => <li>{d}</li>)}</ul>
                     <p class="tools">{data.tools.join(', ')}</p>
                   </details>

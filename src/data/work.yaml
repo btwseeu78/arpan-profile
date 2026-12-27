@@ -1,21 +1,36 @@
 # One entry per job. Lowest order is shown first.
 # start and end (year-month) place the job on the timeline. Leave end out for the current job.
 # figures are optional headline numbers shown above the details.
-- id: rntbci
+- id: accenture-2026
   order: 1
+  company: Accenture
+  short: Accenture
+  role: Migration and Automation Specialist
+  start: 2026-12
+  dates: Dec 2026 to present
+  place: Kolkata, India
+  summary: I work on cloud migration and platform automation, the same kind of work I did at Renault Nissan with a wider scope and more AI-based automation.
+  details:
+    - Move services to Kubernetes and the cloud.
+    - Automate platform delivery and operations with GitOps, Helm and custom Kubernetes operators.
+    - Bring AI-based automation into day-to-day platform work.
+  tools: [Kubernetes, GitOps, Helm, Kubebuilder (Go), AI-based automation]
+- id: rntbci
+  order: 2
   company: Renault Nissan Technology and Business Centre India (RNTBCI)
   short: Renault Nissan
-  role: Platform Engineer
+  role: Senior Platform Engineer
   start: 2025-01
-  dates: Jan 2025 to present
+  end: 2026-12
+  dates: Jan 2025 to Dec 2026
   place: Kolkata, India
-  summary: I architect and run a large multi-tenant Kubernetes platform on Google Cloud.
+  summary: I architected and ran a large multi-tenant Kubernetes platform on Google Cloud.
   figures:
     - { value: ~3 days to <4 hours, label: deployment cycle time }
     - { value: ~60%, label: fewer traffic misconfigurations }
     - { value: ~50%, label: less runtime vulnerability exposure }
   details:
-    - Architected and manage a multi-tenant platform of 35 GKE clusters, serving 200+ projects and 10,000+ applications.
+    - Architected and managed a multi-tenant platform of 35 GKE clusters, serving 200+ projects and 10,000+ applications.
     - Rolled out OpenTelemetry tracing and logging across 10,000+ workloads, cutting the time to detect incidents by ~40%.
     - Deployed Kubernetes Gateway API for 6,000+ URLs, which also made onboarding applications simpler.
     - Automated delivery with Kargo, ArgoCD, Flux and Argo Rollouts, taking releases from about 3 days to under 4 hours.
@@ -24,7 +39,7 @@
     - Designed AI-to-infrastructure interfaces with Model Context Protocol (MCP), cutting manual toil by ~35%.
   tools: [Kubernetes (GKE), Gateway API, OpenTelemetry, ArgoCD, Kargo, Flux, CrowdStrike Falcon, Oligo, MCP]
 - id: accenture
-  order: 2
+  order: 3
   company: Accenture India
   short: Accenture
   role: Transformation Specialist
@@ -46,7 +61,7 @@
     - Set up Datadog APM and custom dashboards, cutting time to detect by ~35% and time to resolve by ~40%.
   tools: [Kubernetes, Helm, ArgoCD, Terraform, Crossplane, Kubebuilder (Go), OPA / Gatekeeper, Datadog]
 - id: pwc
-  order: 3
+  order: 4
   company: PwC India
   short: PwC
   role: Associate Cloud Engineer
@@ -56,12 +71,12 @@
   place: India
   summary: I ran the Kubernetes clusters behind the data platform team.
   details:
-    - Managed 3 Kubernetes clusters for data processing at 99.95% availability.
+    - Managed 3 Azure Kubernetes Service (AKS) clusters for data processing at 99.95% availability.
     - Worked with six teams on cloud infrastructure for pipelines processing 500GB+ a day.
     - Wrote operational runbooks and improved incident response, cutting resolution time by ~25%.
-  tools: [Kubernetes, GCP, Data platform reliability]
+  tools: [Kubernetes (AKS), Data platform reliability]
 - id: tcs
-  order: 4
+  order: 5
   company: Tata Consultancy Services (TCS) India
   short: TCS
   role: Associate Cloud Engineer
@@ -75,7 +90,7 @@
     - Wrote Ansible playbooks for patching and configuration across 200+ servers, cutting the patch cycle from 2 weeks to 3 days.
   tools: [Ansible, Datadog, Linux]
 - id: capgemini
-  order: 5
+  order: 6
   company: Capgemini India
   short: Capgemini
   role: Associate Consultant

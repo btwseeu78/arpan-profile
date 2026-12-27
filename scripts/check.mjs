@@ -18,7 +18,7 @@ for (const [, target] of raw.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
 }
 
 const KEEP = [
-  '9+ years', '35', '200+ projects and 10,000+ applications', '75%', '~50%', 'zero critical CVEs', 'New Relic', '10,000+', '99.9%', '6,000+', '~60%', '~40%', '~30%', '~35%', '30+ services', '~45%', '~10 hours', '100%', '500GB+', '99.95%', '~25%', '20+ servers', '200+ servers', '2 weeks to 3 days', '50+ custom alerts', '15+ user journeys',
+  '10 years', 'Migration and Automation Specialist', 'Dec 2026 to present', 'Jan 2025 to Dec 2026', '35', '200+ projects and 10,000+ applications', '75%', '~50%', 'zero critical CVEs', 'New Relic', '10,000+', '99.9%', '6,000+', '~60%', '~40%', '~30%', '~35%', '30+ services', '~45%', '~10 hours', '100%', '500GB+', '99.95%', '~25%', '20+ servers', '200+ servers', '2 weeks to 3 days', '50+ custom alerts', '15+ user journeys',
   'Renault Nissan', 'Accenture', 'PwC', 'Tata Consultancy Services', 'Capgemini', 'PR #5815', 'PR #418', 'PR #1404', 'repo-lister', 'k8s-ops',
   'CKAD', 'RHCE', 'RHCSA', 'AZ-900', 'Associate Cloud Engineer', 'Meghnad Saha', '7.8 / 10', 'Bengali', 'Kolkata',
   'Velero', 'cert-manager', 'Crossplane', 'Terraform', 'Kubebuilder', 'Kueue', 'Sveltos', 'Flagger', 'Kargo', 'Tekton', 'Kaniko', 'Oligo', 'CrowdStrike', 'Kyverno', 'OpenTelemetry', 'Ansible',
