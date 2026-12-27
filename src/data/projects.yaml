@@ -1,0 +1,13 @@
+- id: k8s-ops
+  order: 1
+  name: k8s-ops
+  summary: An AI agent that checks every Deployment, StatefulSet and DaemonSet after it changes. If the app does not become healthy, it gathers the evidence, explains the cause and sends a card to Discord.
+  note: Kubernetes decides pass or fail and the AI only explains. It never rolls back or restarts anything.
+  tools: [Python, DSPy, Kubernetes, Argo CD, Argo Events, Helm, Sandboxed execution]
+- id: repo-lister
+  order: 2
+  name: repo-lister
+  summary: A command-line tool that lists, copies, pulls and pushes container images across registries, using the credentials Kubernetes already has.
+  note: Every release and container image is signed and verified with Sigstore Cosign.
+  tools: [Go, Kubernetes, Container registries, Sigstore Cosign]
+  link: https://github.com/btwseeu78/repo-lister

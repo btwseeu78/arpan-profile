@@ -9,6 +9,7 @@ Live at **[btwseeu78.github.io/arpan-profile](https://btwseeu78.github.io/arpan-
 | To change | Edit |
 | --- | --- |
 | Jobs | `src/data/work.yaml` |
+| Projects | `src/data/projects.yaml` |
 | Open source | `src/data/open-source.yaml` |
 | Skills | `src/data/skills.yaml` |
 | Everything else on the page | `src/pages/index.astro` |

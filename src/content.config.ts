@@ -24,7 +24,19 @@ const openSource = defineCollection({
     repo: z.url(),
     change: z.string(),
     effect: z.string(),
-    pull: z.object({ label: z.string(), url: z.url() }).optional(),
+    pull: z.object({ label: z.string(), url: z.url() }),
+  }),
+});
+
+const projects = defineCollection({
+  loader: file('src/data/projects.yaml'),
+  schema: z.object({
+    order: z.number(),
+    name: z.string(),
+    summary: z.string(),
+    note: z.string(),
+    tools: z.array(z.string()).min(1),
+    link: z.url().optional(),
   }),
 });
 
@@ -37,4 +49,4 @@ const skills = defineCollection({
   }),
 });
 
-export const collections = { work, openSource, skills };
+export const collections = { work, projects, openSource, skills };

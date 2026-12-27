@@ -115,3 +115,12 @@ The still pose must work alone, for touch screens, reduced motion and visitors w
 ## Left to the builder
 
 Component structure, content file format, exact spacing, phone layout, and tightening copy without changing facts.
+
+## Revision after launch
+
+Arpan's feedback: too much grey and white, and the page should introduce him rather than sell k8s-ops. This overrides the sections above where they differ.
+
+- Opens with who he is and his know-how. The module's five layers are cloud, Kubernetes, delivery, telemetry and security.
+- Order: opening, Renault Nissan figures, know-how, work, projects and contributions, background, contact.
+- k8s-ops and repo-lister are separate projects with equal space.
+- Colours: sand and cream, deep green bands, rust for the chosen layer.

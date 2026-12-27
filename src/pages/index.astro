@@ -6,6 +6,7 @@ import still from '../figure/still.svg?raw';
 
 const byOrder = (a, b) => a.data.order - b.data.order;
 const work = (await getCollection('work')).sort(byOrder);
+const projects = (await getCollection('projects')).sort(byOrder);
 const openSource = (await getCollection('openSource')).sort(byOrder);
 const skills = (await getCollection('skills')).sort(byOrder);
 
@@ -16,22 +17,15 @@ const description = 'Senior Platform Engineer with 9 years of experience archite
 const email = 'arpan.b.chatterjee@gmail.com';
 const linkedIn = 'https://linkedin.com/in/arpan-chatterjee-85479880';
 
-// One example check, top layer first. The names match the layers in public/figure/module.js.
+// Know-how, top layer first. The ids match the layers in public/figure/module.js.
 const layers = [
-  { id: 'rollout', label: 'Rollout', title: 'checkout moves from 1.4 to 1.5', text: 'The rollout starts, and a new pod keeps crashing.' },
-  { id: 'pod', label: 'Pod', title: 'The pod is in CrashLoopBackOff', text: 'Kubernetes keeps restarting the failed container.' },
-  { id: 'events', label: 'Events', title: 'Six BackOff events', text: 'The new version never becomes healthy.' },
-  { id: 'logs', label: 'Logs', title: 'checkout is not healthy', text: 'Version 1.5 needs DATABASE_URL, which is not set.' },
-  { id: 'fix', label: 'Fix', title: 'Suggested, not applied', text: "Add DATABASE_URL to the Deployment’s env." },
+  { id: 'security', label: 'Security', title: '100% pass rate on security audits', text: 'Open Policy Agent guardrails, CrowdStrike Falcon and Oligo.' },
+  { id: 'telemetry', label: 'Telemetry', title: '10,000+ workloads instrumented', text: 'OpenTelemetry, Datadog, Prometheus and Grafana.' },
+  { id: 'delivery', label: 'Delivery', title: 'Releases in under 4 hours', text: 'GitOps with Kargo, ArgoCD, Flux and Argo Rollouts.' },
+  { id: 'kubernetes', label: 'Kubernetes', title: '35 clusters at 99.9% uptime', text: 'GKE, Gateway API, and custom operators written in Go.' },
+  { id: 'cloud', label: 'Cloud', title: 'Google Cloud, Azure and on-premises', text: 'Terraform modules and Crossplane self-service APIs.' },
 ];
-const fault = layers.find((l) => l.id === 'logs');
-
-const steps = [
-  { title: 'A new version syncs', text: 'Argo CD updates the app. Argo Events sees that the pod template changed. Scaling and status updates do not trigger a check.' },
-  { title: 'The check gets its own sandbox', text: 'A gateway claims one from a warm pool. It serves a single check and is deleted afterwards.' },
-  { title: 'The agent waits, then looks', text: 'It checks health every 30 seconds for up to 10 minutes. If the app is still unhealthy, it reads the pod, its events and its logs.' },
-  { title: 'You get the cause on a card', text: 'A Discord message names the problem and suggests a fix. A healthy app means no AI call and no message.' },
-];
+const home = layers.find((l) => l.id === 'kubernetes');
 ---
 <!doctype html>
 <html lang="en">
@@ -41,7 +35,7 @@ const steps = [
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Arpan Chatterjee" />
-    <meta name="theme-color" content="#f5f1ed" />
+    <meta name="theme-color" content="#f1e2c9" />
     <link rel="canonical" href={url} />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <meta property="og:type" content="website" />
@@ -49,7 +43,7 @@ const steps = [
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
     <meta property="og:image" content={`${url}social.png`} />
-    <meta property="og:image:alt" content="I build platforms that explain their own failures. Arpan Chatterjee, senior platform engineer." />
+    <meta property="og:image:alt" content="I’m Arpan. I build and run Kubernetes platforms." />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
     <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" />
@@ -61,9 +55,9 @@ const steps = [
         <a class="site-name" href={`${base}/`}>Arpan Chatterjee</a>
         <nav aria-label="On this page">
           <ul>
-            <li><a href="#k8s-ops">k8s-ops</a></li>
-            <li><a href="#open-source">Open source</a></li>
+            <li><a href="#know-how">Know-how</a></li>
             <li><a href="#work">Work</a></li>
+            <li><a href="#projects">Projects</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
         </nav>
@@ -74,31 +68,31 @@ const steps = [
       <div class="hero">
         <div class="container">
           <div>
-            <h1>I build platforms that explain their own failures</h1>
-            <p class="lead">I’m a senior platform engineer. My project k8s-ops checks each Kubernetes rollout and tells you why it broke.</p>
+            <h1>I’m Arpan.<br />I build and run Kubernetes platforms</h1>
+            <p class="lead">Senior platform engineer in Kolkata, with 9+ years in cloud infrastructure, migrations, GitOps, observability and security.</p>
             <div class="actions">
               <a class="btn" href={`mailto:${email}`}>Email me</a>
-              <a class="btn btn--quiet" href="#k8s-ops">See how it works</a>
+              <a class="btn btn--quiet" href={linkedIn}>Resume on LinkedIn</a>
             </div>
           </div>
           <figure class="module">
-            <div class="stage" id="stage" data-hairline="module" role="img" aria-label="Diagram of a k8s-ops check: a module opened into five layers, with a part missing from the one that failed" set:html={still} />
-            <figcaption class="finding">
-              <strong id="finding-title">{fault.title}</strong>
-              <span id="finding-text">{fault.text}</span>
+            <div class="stage" id="stage" data-hairline="module" role="img" aria-label="Diagram of my know-how as a module opened into five layers: cloud, Kubernetes, delivery, telemetry and security" set:html={still} />
+            <figcaption class="layer-note">
+              <strong id="layer-note-title">{home.title}</strong>
+              <span id="layer-note-text">{home.text}</span>
             </figcaption>
-            <div class="layers" role="group" aria-label="Choose a layer of the example check">
+            <div class="layers" role="group" aria-label="Choose an area of know-how">
               {layers.map((l) => (
-                <button type="button" data-layer={l.id} data-title={l.title} data-text={l.text} aria-pressed={String(l === fault)}>{l.label}</button>
+                <button type="button" data-layer={l.id} data-title={l.title} data-text={l.text} aria-pressed={String(l === home)}>{l.label}</button>
               ))}
             </div>
           </figure>
         </div>
       </div>
 
-      <section class="sheet scale" aria-labelledby="scale-title">
+      <section class="scale" aria-labelledby="scale-title">
         <div class="container">
-          <h2 id="scale-title">My day job is 35 clusters at Renault Nissan</h2>
+          <h2 id="scale-title">What I run at Renault Nissan</h2>
           <dl class="figures">
             <div><dt>GKE clusters</dt><dd>35</dd></div>
             <div><dt>workloads traced</dt><dd>10,000+</dd></div>
@@ -108,39 +102,19 @@ const steps = [
         </div>
       </section>
 
-      <section id="k8s-ops" aria-labelledby="ops-title">
-        <div class="container how">
-          <div>
-            <h2 id="ops-title">k8s-ops finds the cause and leaves the decision to you</h2>
-            <p class="intro">It watches every Deployment, StatefulSet and DaemonSet after a change.</p>
-            <p class="promise">Kubernetes decides pass or fail. The AI only explains. It never rolls back or restarts anything.</p>
-            <p class="promise">Built with Python, DSPy, Helm, Argo CD, Argo Events and sandboxed execution.</p>
-          </div>
-          <ol class="steps">
-            {steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
-          </ol>
-        </div>
-      </section>
-
-      <section class="sheet" id="open-source" aria-labelledby="oss-title">
+      <section id="know-how" aria-labelledby="skills-title">
         <div class="container">
-          <h2 id="oss-title">Merged into Kueue, kubectl-ai and Trivy Operator</h2>
-          <ul class="rows">
-            {openSource.map(({ data }) => (
-              <li class="contribution">
-                <h3><a href={data.repo}>{data.project}</a></h3>
-                <div><p>{data.change}</p><p>{data.effect}</p></div>
-                <p>{data.pull && <a href={data.pull.url}>{data.pull.label}</a>}</p>
-              </li>
-            ))}
-          </ul>
+          <h2 id="skills-title">What I know, and the tools I use</h2>
+          <div class="skills">
+            {skills.map(({ data }) => <div><h3>{data.group}</h3><p>{data.items.join(', ')}</p></div>)}
+          </div>
         </div>
       </section>
 
-      <section id="work" aria-labelledby="work-title">
+      <section class="sheet" id="work" aria-labelledby="work-title">
         <div class="container">
           <h2 id="work-title">9+ years across five employers</h2>
-          <p class="intro">On Google Cloud, Azure and on-premises. Open a row for the details, or see <a href={linkedIn}>my resume on LinkedIn</a>.</p>
+          <p class="intro">Open a row for the details, or see <a href={linkedIn}>my resume on LinkedIn</a>.</p>
           <ul class="rows">
             {work.map(({ data }) => (
               <li>
@@ -161,16 +135,33 @@ const steps = [
         </div>
       </section>
 
-      <section class="sheet" id="skills" aria-labelledby="skills-title">
+      <section id="projects" aria-labelledby="projects-title">
         <div class="container">
-          <h2 id="skills-title">Tools I work with</h2>
-          <div class="skills">
-            {skills.map(({ data }) => <div><h3>{data.group}</h3><p>{data.items.join(', ')}</p></div>)}
+          <h2 id="projects-title">Projects I’ve built</h2>
+          <div class="projects">
+            {projects.map(({ data }) => (
+              <article>
+                <h3>{data.link ? <a href={data.link}>{data.name}</a> : data.name}</h3>
+                <p>{data.summary}</p>
+                <p>{data.note}</p>
+                <p class="tools">{data.tools.join(', ')}</p>
+              </article>
+            ))}
           </div>
+          <h2 class="second" id="open-source">Merged into other people’s projects</h2>
+          <ul class="rows">
+            {openSource.map(({ data }) => (
+              <li class="contribution">
+                <h3><a href={data.repo}>{data.project}</a></h3>
+                <div><p>{data.change}</p><p>{data.effect}</p></div>
+                <p><a href={data.pull.url}>{data.pull.label}</a></p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <section id="background" aria-labelledby="background-title">
+      <section class="sheet" id="background" aria-labelledby="background-title">
         <div class="container">
           <h2 id="background-title">Certified on Kubernetes, Google Cloud, Azure and Red Hat</h2>
           <div class="background">

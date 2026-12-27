@@ -1,8 +1,8 @@
 /**
- * Module: a sealed equipment module, opened. A lid, three boards and a tray.
- * The pointer's x sets how far it comes apart; its y picks a layer, which
- * slides out and takes the bright edge. One board has an empty socket: the
- * missing piece is the fault, and it is where the eye starts at rest.
+ * Module: an equipment module, opened. A lid, three boards and a tray, one for
+ * each area of know-how, stacked the way a platform is: cloud underneath,
+ * Kubernetes on it, security over the top. The pointer's x sets how far it
+ * comes apart; its y picks a layer, which slides out and takes the bright edge.
  */
 const {
   Cam, clamp, facing, fit, lerp, open, poly, prism, proj, ringAt, rings, rrect, run,
@@ -10,20 +10,20 @@ const {
 } = HL;
 
 const W = 104, D = 80, R = 9, OUT = 32, STEP = 45;
-const NAMES = ["fix", "logs", "events", "pod", "rollout"];
+const NAMES = ["cloud", "kubernetes", "delivery", "telemetry", "security"];
 const TALL = [15, 3.4, 3.4, 3.4, 8];
 /** Clear space above each layer at rest: uneven, so the still frame is already coming apart. */
 const REST = [9, 17, 9, 15];
-const FAULT = 1;
-/** What stands on each board: [x0, y0, x1, y1, height]. The faulty board is one short. */
+/** The layer that is out at rest. */
+const HOME = 1;
+/** What stands on each board: [x0, y0, x1, y1, height]. */
 const PARTS = [
   [],
-  [[12, 12, 44, 34, 5], [12, 46, 30, 66, 4]],
+  [[12, 12, 44, 34, 5], [12, 46, 30, 66, 4], [52, 40, 90, 66, 5]],
   [[14, 14, 34, 64, 4], [48, 14, 90, 36, 5], [48, 48, 68, 64, 3]],
   [[14, 14, 60, 42, 5], [72, 14, 90, 64, 4], [14, 54, 34, 66, 3]],
   [[36, 32, 68, 48, 5]],
 ];
-const SOCKET = [52, 40, 90, 66];
 
 /** Where layer i's underside sits when every gap is `gap(j)`. */
 function floorOf(i, gap) {
@@ -57,7 +57,6 @@ function mount({ stage, svg, read }, value) {
       const [a, b] = rings(x0, y0, x1, y1, 2.6, 1.2);
       out.parts.push(prism(Q, front, a, b, TALL[i], TALL[i] + h));
     }
-    if (i === FAULT) out.socket = [0, 3.2].map((k) => poly(ringAt(Q, rrect(SOCKET[0] + k, SOCKET[1] + k, SOCKET[2] - k, SOCKET[3] - k, 2.6, 5), TALL[i])));
     return out;
   }
 
@@ -65,9 +64,8 @@ function mount({ stage, svg, read }, value) {
   const layers = NAMES.map((_name, i) => {
     const grp = mk("g", {}, g), body = solid(grp);
     const marks = i === 0 ? [mk("path", { class: "nf" }, grp), mk("path", { class: "nf lo" }, grp), mk("path", { class: "nf lo" }, grp)] : [];
-    const socket = i === FAULT ? [mk("path", { class: "nf" }, grp), mk("path", { class: "nf lo" }, grp)] : [];
     const parts = PARTS[i].map(() => solid(grp));
-    return { body, marks, socket, parts, slide: tween(i === FAULT ? OUT : 0), last: "" };
+    return { body, marks, parts, slide: tween(i === HOME ? OUT : 0), last: "" };
   });
 
   function draw(i, z, y) {
@@ -77,7 +75,6 @@ function mount({ stage, svg, read }, value) {
     const q = pose(i, z, y);
     put(l.body, q.body);
     l.marks.forEach((el, k) => el.setAttribute("d", q.marks[k]));
-    l.socket.forEach((el, k) => el.setAttribute("d", q.socket[k]));
     l.parts.forEach((s, k) => put(s, q.parts[k]));
   }
 
@@ -93,21 +90,19 @@ function mount({ stage, svg, read }, value) {
   bag.add(B.unregister);
 
   let act = -1;
-  /** Slides layer a out and hands it the bright edge; -1 gives both back to the fault. */
+  /** Slides layer a out and hands it the bright edge; -1 gives both back to the home layer. */
   function setActive(a) {
     if (a === act) return;
-    const now = performance.now(), on = a < 0 ? FAULT : a, from = act < 0 ? FAULT : act;
+    const now = performance.now(), on = a < 0 ? HOME : a, from = act < 0 ? HOME : act;
     act = a;
     layers.forEach((l, i) => {
       tset(l.slide, i === on ? OUT : 0, now, Math.abs(i - from) * STEP);
       l.body.sil.classList.toggle("hi", i === on);
     });
-    layers[FAULT].socket[0].classList.toggle("hi", on === FAULT);
     read.textContent = a < 0 ? "rest" : NAMES[a];
     B.wake();
   }
-  layers[FAULT].body.sil.classList.add("hi");
-  layers[FAULT].socket[0].classList.add("hi");
+  layers[HOME].body.sil.classList.add("hi");
 
   /** The layer nearest the pointer's height, in the pose the module is heading for: never the pose on screen. */
   function hit(y) {
@@ -136,7 +131,7 @@ function mount({ stage, svg, read }, value) {
 
 hairline({
   name: "module",
-  means: "An equipment module opened into five layers: the one under the pointer slides out, and one board has an empty socket.",
+  means: "An equipment module opened into five layers: the one under the pointer slides out of the stack.",
   rules: [1, 4, 5, 8],
   range: [15, 19, 22],
   tour: [[150, 90], [220, 150], [270, 210], null],

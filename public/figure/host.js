@@ -1,10 +1,10 @@
-/* Mounts the module drawing on the page and keeps its finding and buttons in step. Loaded after kernel.js and before module.js, which calls hairline(). */
+/* Mounts the module drawing on the page and keeps its note and buttons in step. Loaded after kernel.js and before module.js, which calls hairline(). */
 (() => {
   const stage = document.getElementById("stage");
-  const title = document.getElementById("finding-title");
-  const text = document.getElementById("finding-text");
+  const title = document.getElementById("layer-note-title");
+  const text = document.getElementById("layer-note-text");
   const buttons = [...document.querySelectorAll("[data-layer]")];
-  const FAULT = "logs";
+  const HOME = "kubernetes";
 
   const show = (name) => {
     const button = buttons.find((b) => b.dataset.layer === name);
@@ -20,11 +20,11 @@
     let current = "";
     const read = {
       get textContent() { return current; },
-      set textContent(value) { current = value; show(value === "rest" ? FAULT : value); },
+      set textContent(value) { current = value; show(value === "rest" ? HOME : value); },
     };
     const handle = figure.mount({ stage, svg, read }, figure.range[1]);
     buttons.forEach((b) => b.addEventListener("click", () => { handle.pick(b.dataset.layer); show(b.dataset.layer); }));
-    show(FAULT);
+    show(HOME);
     document.documentElement.classList.add("js");
   };
 })();

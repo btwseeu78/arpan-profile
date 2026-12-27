@@ -1,8 +1,8 @@
-/* Hallmark · shape: Case File · genre: modern-minimal · theme: custom · redesign: full · job: hire · idea: "The agent's findings, opened up like the module it inspected" · vibe: "drafted, warm, exact, engineer's own hand"
- * paper: oklch(96% 0.008 70) · accent: oklch(52% 0.16 33) · display: General Sans · body: General Sans · hero: the claim beside an opened module, its five findings underneath · nav: a name and four places on the page · footer: the contact lines, no columns · imagery: one drawn module · signature: the module that opens under the pointer and shows its missing part
- * axes: light/grotesk-sans/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: S, cubes read as any cloud project; drew a module with one missing part instead */
-/* Hallmark · waive 80 · an aria-label names the module, a diagram of a k8s-ops check · the owner asked for a Hairline drawing of the k8s-ops module */
+/* Hallmark · shape: Bio Sheet · genre: modern-minimal · theme: custom · redesign: full · job: hire · idea: "An engineer's know-how, opened up layer by layer like equipment" · vibe: "drafted, warm, sand and pine, exact"
+ * paper: oklch(91.5% 0.04 80) · accent: oklch(54% 0.17 38) · display: General Sans · body: General Sans · hero: who he is beside his know-how as an opened module · nav: a name and four places on the page · footer: the contact lines, no columns · imagery: one drawn module · signature: the module whose layers are his five areas of know-how
+ * axes: light/grotesk-sans/warm · posture: committed, pine bands on sand · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, the opening sold one project; it now introduces the person */
+/* Hallmark · waive 80 · an aria-label names the module, a diagram of real areas of know-how · the owner asked for a Hairline drawing of his know-how */
 /* Hallmark · waive 42 · nav: a name and four places on the page · the owner approved this header in the drafted paper mockup */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -45,11 +45,11 @@ h3 { font-size: var(--text-title); font-weight: 600; line-height: 1.25; }
 .still .nf { fill: none; }
 .still .hi { stroke: var(--color-accent); }
 
-.finding { min-height: 84px; padding: var(--space-md) var(--space-lg); border-top: var(--rule-hair) solid var(--color-ink); }
-.finding strong { display: block; font-weight: 600; }
+.layer-note { min-height: 84px; padding: var(--space-md) var(--space-lg); border-top: var(--rule-hair) solid var(--color-ink); }
+.layer-note strong { display: block; font-weight: 600; }
 .layers { display: none; }
-.js .layers { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: var(--rule-hair) solid var(--color-rule); }
-.layers button { min-height: 44px; padding: 0 var(--space-2xs); border: 0; border-left: var(--rule-hair) solid var(--color-rule); background: transparent; color: inherit; font-size: var(--text-sm); cursor: pointer; }
+.js .layers { display: flex; border-top: var(--rule-hair) solid var(--color-rule); }
+.layers button { flex: 1 1 auto; min-height: 44px; padding: 0 var(--space-2xs); border: 0; border-left: var(--rule-hair) solid var(--color-rule); background: transparent; color: inherit; font-size: var(--text-sm); cursor: pointer; }
 .layers button:first-child { border-left: 0; }
 .layers button:hover { background: var(--color-paper); }
 .layers button:active { background: var(--color-paper-3); }
@@ -60,19 +60,21 @@ section { padding-block: var(--section-gap); }
 .sheet { background: var(--color-paper-2); border-block: var(--rule-hair) solid var(--color-rule); }
 .intro { max-width: 60ch; margin-top: var(--space-md); font-size: var(--text-lead); }
 
-.scale { padding-block: var(--section-gap-s); }
+.scale { padding-block: var(--section-gap-s); background: var(--color-band); color: var(--color-band-ink); }
+.scale .figures { border-color: var(--color-band-rule); }
+.scale .figures div { border-color: var(--color-band-rule); }
+.scale dd { color: var(--color-band-figure); }
 .figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: var(--space-xl) 0 0; border-block: var(--rule-hair) solid var(--color-ink); }
 .figures div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: var(--space-lg) var(--space-md) var(--space-lg) var(--space-lg); border-left: var(--rule-hair) solid var(--color-rule); }
 .figures div:first-child { padding-left: 0; border-left: 0; }
 .figures dd { margin: 0; font: 400 var(--text-figure)/1.1 var(--font-outlier); font-variant-numeric: tabular-nums; letter-spacing: -0.05em; }
 .figures dt { margin-top: var(--space-xs); }
 
-.how { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl) var(--gap-columns); }
-.how .btn { margin-top: var(--space-lg); }
-.promise { margin-top: var(--space-lg); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-ink); max-width: 48ch; }
-.steps { margin: 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid var(--color-ink); }
-.steps li { padding-block: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
-.steps p { margin-top: var(--space-2xs); }
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); margin-top: var(--space-xl); }
+.projects article { padding: var(--space-lg); border: var(--rule-hair) solid var(--color-ink); background: var(--color-paper-2); }
+.projects p { margin-top: var(--space-sm); }
+.tools { color: var(--color-muted); }
+.second { margin-top: var(--space-3xl); }
 
 .rows { margin: var(--space-xl) 0 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid var(--color-ink); }
 .rows > li { border-bottom: var(--rule-hair) solid var(--color-rule); }
@@ -100,13 +102,13 @@ details[open] summary::after { content: "\2212"; }
 .background li { padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .background li span { display: block; color: var(--color-muted); }
 
-.contact { background: var(--color-ink); color: var(--color-paper); --color-focus: var(--color-paper); }
+.contact { background: var(--color-band); color: var(--color-band-ink); --color-focus: var(--color-band-ink); }
 .contact .mail { display: inline-block; margin-top: var(--space-lg); font-size: clamp(1.0625rem, 1vw + 0.85rem, 1.375rem); }
 .contact ul { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-xl); margin: var(--space-xl) 0 0; padding: 0; list-style: none; }
 .contact li { display: flex; align-items: center; min-height: 44px; }
 
 @media (max-width: 60rem) {
-  .hero .container, .how { grid-template-columns: minmax(0, 1fr); }
+  .hero .container { grid-template-columns: minmax(0, 1fr); }
   .hero .container { min-height: 0; }
   .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .figures div:nth-child(odd) { padding-left: 0; border-left: 0; }
@@ -118,9 +120,10 @@ details[open] summary::after { content: "\2212"; }
   .job { margin-left: 0; }
 }
 @media (max-width: 40rem) {
-  .skills, .background { grid-template-columns: minmax(0, 1fr); }
+  .skills, .background, .projects { grid-template-columns: minmax(0, 1fr); }
   .site-head .container { padding-block: var(--space-xs); }
   .site-head ul { gap: 0 var(--space-md); }
+  .layers button { padding: 0; font-size: 0.8125rem; }
 }
 .btn:disabled, .layers button:disabled { cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }

@@ -19,9 +19,3 @@
   change: Added _json_key service account authentication for Google Container Registry and Artifact Registry.
   effect: Private Google Cloud registries can now be scanned for vulnerabilities.
   pull: { label: "Merged PR #1404", url: "https://github.com/aquasecurity/trivy-operator/pull/1404" }
-- id: repo-lister
-  order: 4
-  project: btwseeu78/repo-lister
-  repo: https://github.com/btwseeu78/repo-lister
-  change: My own Go command-line tool. It lists, copies, pulls and pushes container images across registries using Kubernetes credentials.
-  effect: Every release and container image is signed and verified with Sigstore Cosign.
