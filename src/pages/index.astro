@@ -12,7 +12,7 @@ const skills = (await getCollection('skills')).sort(byOrder);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const url = new URL(`${base}/`, Astro.site).href;
 const title = 'Arpan Chatterjee | Senior Platform Engineer';
-const description = 'Senior Platform Engineer with 10 years of experience, now at Accenture working on cloud migration, Kubernetes platforms and AI-based automation.';
+const description = 'Senior Platform Engineer with 10 years of experience, now an Associate Manager at Accenture working on cloud migration, Kubernetes platforms and AI-based automation.';
 const email = 'arpan.b.chatterjee@gmail.com';
 const linkedIn = 'https://linkedin.com/in/arpan-chatterjee-85479880';
 
@@ -72,7 +72,7 @@ for (let y = Math.ceil(first); y <= today - 0.75; y += 2) ticks.push({ year: y, 
         <div class="container">
           <div>
             <h1>I’m Arpan.<br />I build and run Kubernetes platforms</h1>
-            <p class="lead">I’m a senior platform engineer in Kolkata, working on migration and automation at Accenture. I help teams run fault-tolerant platforms that stay up when something breaks, and move their services from on-premises to the cloud.</p>
+            <p class="lead">I’m a senior platform engineer in Kolkata, and an associate manager for migration and automation at Accenture. I help teams run fault-tolerant platforms that stay up when something breaks, and move their services from on-premises to the cloud.</p>
             <p class="lead">Day to day, I automate releases and routine operations, more and more with AI. I also make failures quick to trace, build self-service tools for developers, and keep security tight and cloud costs down.</p>
             <div class="actions">
               <a class="btn" href={`mailto:${email}`}>Email me</a>
