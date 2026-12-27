@@ -9,7 +9,6 @@
   --color-rule: oklch(25% 0.042 255 / 0.28);
   --color-accent: oklch(56% 0.17 40); --color-accent-ink: oklch(97% 0.01 245); --color-focus: oklch(25% 0.042 255);
   --color-band: oklch(35% 0.055 253); --color-band-ink: oklch(95% 0.014 245); --color-band-figure: oklch(86% 0.06 235); --color-band-rule: oklch(95% 0.014 245 / 0.35);
-  --line-edge: oklch(33% 0.05 253); --line-mid: oklch(47% 0.045 250); --line-lo: oklch(71% 0.03 245);
   --font-body: "General Sans", ui-sans-serif, system-ui, sans-serif; --font-display: var(--font-body); --font-outlier: "Geist Mono", ui-monospace, monospace;
   --rule-hair: 1px; --tracking-display: -0.03em;
 }

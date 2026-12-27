@@ -125,3 +125,4 @@ Arpan's feedback: too much grey and white, and the page should introduce him rat
 - k8s-ops and repo-lister are separate projects with equal space.
 - Colours: muted grey-blue with slate bands, rust for the chosen layer. Sand and green was tried and rejected.
 - The drawing has no box, caption or tabs: it sits on the page with its five layers named beside it.
+- Later: the module drawing was dropped. The opening shows a career timeline built from the job dates, and Work shows full details from the resume without clicking. The page now needs no JavaScript.
