@@ -1,6 +1,6 @@
 # Profile redesign: design
 
-Date: 2026-12-27. Status: draft, awaiting Arpan's approval.
+Date: 2026-12-27. Status: built. Arpan handed over the remaining choices and approved publishing without a preview.
 
 "Decided" marks Arpan's choices. "Call" marks a choice made for him that he can overturn.
 
@@ -106,10 +106,11 @@ The still pose must work alone, for touch screens, reduced motion and visitors w
 - The mobile number appears nowhere in the repository or built site.
 - Arpan has approved the local preview.
 
-## Open for Arpan
+## Settled while building
 
-- Which drawing concept.
-- There is no public repository at `btwseeu78/k8s-ops`. Is there anything visitors can open (code, write-up, video)? If not, section 4 stands on its own with no link.
+- Drawing: the opened module.
+- k8s-ops has no public repository, so it has no link. The copy calls it "my project" and keeps it apart from the Renault Nissan figures.
+- The resume is a link to LinkedIn (Arpan's choice). The file stays out of the repository.
 
 ## Left to the builder
 

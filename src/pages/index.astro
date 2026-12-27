@@ -1,0 +1,229 @@
+---
+import { getCollection } from 'astro:content';
+import '@fontsource/geist-mono/latin-400.css';
+import '../styles/site.css';
+import still from '../figure/still.svg?raw';
+
+const byOrder = (a, b) => a.data.order - b.data.order;
+const work = (await getCollection('work')).sort(byOrder);
+const openSource = (await getCollection('openSource')).sort(byOrder);
+const skills = (await getCollection('skills')).sort(byOrder);
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const url = new URL(`${base}/`, Astro.site).href;
+const title = 'Arpan Chatterjee | Senior Platform Engineer';
+const description = 'Senior Platform Engineer with 9 years of experience architecting and operating enterprise-scale Kubernetes platforms, cloud infrastructure, and GitOps delivery pipelines.';
+const email = 'arpan.b.chatterjee@gmail.com';
+const linkedIn = 'https://linkedin.com/in/arpan-chatterjee-85479880';
+
+// One example check, top layer first. The names match the layers in public/figure/module.js.
+const layers = [
+  { id: 'rollout', label: 'Rollout', title: 'checkout moves from 1.4 to 1.5', text: 'The rollout starts, and a new pod keeps crashing.' },
+  { id: 'pod', label: 'Pod', title: 'The pod is in CrashLoopBackOff', text: 'Kubernetes keeps restarting the failed container.' },
+  { id: 'events', label: 'Events', title: 'Six BackOff events', text: 'The new version never becomes healthy.' },
+  { id: 'logs', label: 'Logs', title: 'checkout is not healthy', text: 'Version 1.5 needs DATABASE_URL, which is not set.' },
+  { id: 'fix', label: 'Fix', title: 'Suggested, not applied', text: "Add DATABASE_URL to the Deployment’s env." },
+];
+const fault = layers.find((l) => l.id === 'logs');
+
+const steps = [
+  { title: 'A new version syncs', text: 'Argo CD updates the app. Argo Events sees that the pod template changed. Scaling and status updates do not trigger a check.' },
+  { title: 'The check gets its own sandbox', text: 'A gateway claims one from a warm pool. It serves a single check and is deleted afterwards.' },
+  { title: 'The agent waits, then looks', text: 'It checks health every 30 seconds for up to 10 minutes. If the app is still unhealthy, it reads the pod, its events and its logs.' },
+  { title: 'You get the cause on a card', text: 'A Discord message names the problem and suggests a fix. A healthy app means no AI call and no message.' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Arpan Chatterjee" />
+    <meta name="theme-color" content="#f5f1ed" />
+    <link rel="canonical" href={url} />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={`${url}social.png`} />
+    <meta property="og:image:alt" content="I build platforms that explain their own failures. Arpan Chatterjee, senior platform engineer." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <div class="container">
+        <a class="site-name" href={`${base}/`}>Arpan Chatterjee</a>
+        <nav aria-label="On this page">
+          <ul>
+            <li><a href="#k8s-ops">k8s-ops</a></li>
+            <li><a href="#open-source">Open source</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="hero">
+        <div class="container">
+          <div>
+            <h1>I build platforms that explain their own failures</h1>
+            <p class="lead">I’m a senior platform engineer. My project k8s-ops checks each Kubernetes rollout and tells you why it broke.</p>
+            <div class="actions">
+              <a class="btn" href={`mailto:${email}`}>Email me</a>
+              <a class="btn btn--quiet" href="#k8s-ops">See how it works</a>
+            </div>
+          </div>
+          <figure class="module">
+            <div class="stage" id="stage" data-hairline="module" role="img" aria-label="Diagram of a k8s-ops check: a module opened into five layers, with a part missing from the one that failed" set:html={still} />
+            <figcaption class="finding">
+              <strong id="finding-title">{fault.title}</strong>
+              <span id="finding-text">{fault.text}</span>
+            </figcaption>
+            <div class="layers" role="group" aria-label="Choose a layer of the example check">
+              {layers.map((l) => (
+                <button type="button" data-layer={l.id} data-title={l.title} data-text={l.text} aria-pressed={String(l === fault)}>{l.label}</button>
+              ))}
+            </div>
+          </figure>
+        </div>
+      </div>
+
+      <section class="sheet scale" aria-labelledby="scale-title">
+        <div class="container">
+          <h2 id="scale-title">My day job is 35 clusters at Renault Nissan</h2>
+          <dl class="figures">
+            <div><dt>GKE clusters</dt><dd>35</dd></div>
+            <div><dt>workloads traced</dt><dd>10,000+</dd></div>
+            <div><dt>platform uptime</dt><dd>99.9%</dd></div>
+            <div><dt>lower monthly cloud spend</dt><dd>~30%</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="k8s-ops" aria-labelledby="ops-title">
+        <div class="container how">
+          <div>
+            <h2 id="ops-title">k8s-ops finds the cause and leaves the decision to you</h2>
+            <p class="intro">It watches every Deployment, StatefulSet and DaemonSet after a change.</p>
+            <p class="promise">Kubernetes decides pass or fail. The AI only explains. It never rolls back or restarts anything.</p>
+            <p class="promise">Built with Python, DSPy, Helm, Argo CD, Argo Events and sandboxed execution.</p>
+          </div>
+          <ol class="steps">
+            {steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
+          </ol>
+        </div>
+      </section>
+
+      <section class="sheet" id="open-source" aria-labelledby="oss-title">
+        <div class="container">
+          <h2 id="oss-title">Merged into Kueue, kubectl-ai and Trivy Operator</h2>
+          <ul class="rows">
+            {openSource.map(({ data }) => (
+              <li class="contribution">
+                <h3><a href={data.repo}>{data.project}</a></h3>
+                <div><p>{data.change}</p><p>{data.effect}</p></div>
+                <p>{data.pull && <a href={data.pull.url}>{data.pull.label}</a>}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="work" aria-labelledby="work-title">
+        <div class="container">
+          <h2 id="work-title">9+ years across five employers</h2>
+          <p class="intro">On Google Cloud, Azure and on-premises. Open a row for the details, or see <a href={linkedIn}>my resume on LinkedIn</a>.</p>
+          <ul class="rows">
+            {work.map(({ data }) => (
+              <li>
+                <details>
+                  <summary>
+                    <span class="dates">{data.dates}</span>
+                    <span><h3>{data.company}</h3><span>{data.role}, {data.place}</span></span>
+                    <span>{data.result}</span>
+                  </summary>
+                  <div class="job">
+                    <ul>{data.details.map((d) => <li>{d}</li>)}</ul>
+                    <p>{data.tools.join(', ')}</p>
+                  </div>
+                </details>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="sheet" id="skills" aria-labelledby="skills-title">
+        <div class="container">
+          <h2 id="skills-title">Tools I work with</h2>
+          <div class="skills">
+            {skills.map(({ data }) => <div><h3>{data.group}</h3><p>{data.items.join(', ')}</p></div>)}
+          </div>
+        </div>
+      </section>
+
+      <section id="background" aria-labelledby="background-title">
+        <div class="container">
+          <h2 id="background-title">Certified on Kubernetes, Google Cloud, Azure and Red Hat</h2>
+          <div class="background">
+            <div>
+              <h3>Certifications</h3>
+              <ul>
+                <li>Certified Kubernetes Application Developer (CKAD)<span>Cloud Native Computing Foundation</span></li>
+                <li>Associate Cloud Engineer (ACE)<span>Google Cloud</span></li>
+                <li>Azure Fundamentals (AZ-900)<span>Microsoft</span></li>
+                <li>Certified Engineer (RHCE)<span>Red Hat</span></li>
+                <li>Certified System Administrator (RHCSA)<span>Red Hat</span></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Articles on <a href="https://btwseeu78.medium.com">Medium</a></h3>
+              <ul>
+                <li>Testing Helm Charts in GitLab CI with Kind (Kubernetes-in-Docker)</li>
+                <li>Building Progressive GitOps Deployment Pipelines: Flux2 + Helm + Tekton + Kaniko</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Education</h3>
+              <ul>
+                <li>B.Tech in Computer Science and Engineering, 7.8 / 10<span>Meghnad Saha Institute of Technology, Kolkata</span></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Languages and interests</h3>
+              <ul>
+                <li>English, Bengali and Hindi</li>
+                <li>Open source, cloud architecture, technical writing and long-distance running</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="contact" id="contact">
+      <section class="container" aria-labelledby="contact-title">
+        <h2 id="contact-title">Talk to me about your platform</h2>
+        <a class="mail" href={`mailto:${email}`}>{email}</a>
+        <ul>
+          <li><a href={linkedIn}>LinkedIn and resume</a></li>
+          <li><a href="https://github.com/btwseeu78">GitHub</a></li>
+          <li><a href="https://btwseeu78.medium.com">Medium</a></li>
+          <li>Kolkata, India</li>
+        </ul>
+      </section>
+    </footer>
+
+    <script is:inline defer src={`${base}/figure/kernel.js`}></script>
+    <script is:inline defer src={`${base}/figure/host.js`}></script>
+    <script is:inline type="module" src={`${base}/figure/module.js`}></script>
+  </body>
+</html>

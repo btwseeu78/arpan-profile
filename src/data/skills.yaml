@@ -1,0 +1,24 @@
+- id: kubernetes
+  order: 1
+  group: Kubernetes and orchestration
+  items: [Kubernetes, GKE, AKS, Self-hosted Kubernetes, Kind, Helm, Gateway API, Ingress controllers, CoreDNS, Cilium, Calico, Kubebuilder operators and CRDs, Kueue, Argo Rollouts, Sveltos, Cluster Autoscaler, Karpenter-style node optimization, Pod Disruption Budgets, Resource quotas, Velero, cert-manager]
+- id: cloud
+  order: 2
+  group: Infrastructure as code and cloud
+  items: [Terraform, Crossplane compositions and XRDs, Google Cloud, Microsoft Azure, AWS, Multi-cloud and hybrid cloud, Enterprise landing zones, VPC Peering, Private Service Connect, Self-service provisioning, Drift reconciliation]
+- id: delivery
+  order: 3
+  group: GitOps and delivery
+  items: [ArgoCD, Flux, Kargo, Argo Workflows, Argo Rollouts, Flagger, GitLab CI, Tekton, Kaniko, GitHub Actions, Canary and blue-green releases, Zero-downtime cutovers]
+- id: observability
+  order: 4
+  group: Observability and cost
+  items: [OpenTelemetry, Datadog, Prometheus, Grafana, Distributed tracing, Structured logging, APM, Synthetic monitoring, Alert tuning, Spot orchestration, Workload rightsizing, FinOps]
+- id: security
+  order: 5
+  group: Security and governance
+  items: [Open Policy Agent, Gatekeeper, Kyverno, Admission webhooks, CrowdStrike Falcon, Oligo, Trivy Operator, Sigstore Cosign, Zero-CVE production policy, Least-privilege RBAC, Network segmentation]
+- id: programming
+  order: 6
+  group: Programming and automation
+  items: [Go, Python, Bash, YAML, Ansible, Model Context Protocol servers, AI-to-infrastructure automation]

@@ -1,16 +1,20 @@
-# Python virtual environment
-.venv/
-venv/
-ENV/
-env/
-__pycache__/
-*.pyc
+# Dependencies and build output
+node_modules/
+dist/
+.astro/
 
-# Zensical build output
-site/
+# Design tool working files
+.hallmark/
+.superpowers/brainstorm/
 
 # OS / Editor artifacts
 .DS_Store
 .idea/
 .vscode/
 *.swp
+
+# Python virtual environment
+.venv/
+
+# Output of the previous site generator
+site/

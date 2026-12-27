@@ -1,0 +1,16 @@
+:root {
+  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px;
+  --text-sm: 0.875rem; --text-md: 1rem; --text-lead: 1.1875rem; --text-title: 1.375rem;
+  --text-figure: clamp(2rem, 2.4vw + 1rem, 2.75rem); --text-section: clamp(2rem, 2vw + 1.25rem, 2.875rem); --text-display: clamp(2.5rem, 3.4vw + 1.1rem, 3.75rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-micro: 120ms; --dur-short: 220ms;
+  --container: 1280px; --gutter: 40px; --gap-columns: 48px; --section-gap: 128px; --section-gap-s: 120px;
+  --color-paper: oklch(96% 0.008 70); --color-paper-2: oklch(98.8% 0.0045 80); --color-paper-3: oklch(92.5% 0.01 70);
+  --color-ink: oklch(23% 0.014 45); --color-ink-2: oklch(34% 0.014 45); --color-muted: oklch(47% 0.014 45);
+  --color-rule: oklch(23% 0.014 45 / 0.28); --color-grid: oklch(23% 0.014 45 / 0.07);
+  --color-accent: oklch(52% 0.16 33); --color-accent-ink: oklch(98.8% 0.0045 80); --color-focus: oklch(23% 0.014 45);
+  --line-edge: oklch(38% 0.014 45); --line-mid: oklch(52% 0.014 45); --line-lo: oklch(74% 0.01 60);
+  --font-body: "General Sans", ui-sans-serif, system-ui, sans-serif; --font-display: var(--font-body); --font-outlier: "Geist Mono", ui-monospace, monospace;
+  --rule-hair: 1px; --tracking-display: -0.03em;
+}
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap: 96px; --section-gap-s: 80px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap: 72px; --section-gap-s: 64px; } }

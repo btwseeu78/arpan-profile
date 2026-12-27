@@ -1,0 +1,27 @@
+- id: kueue
+  order: 1
+  project: kubernetes-sigs/kueue
+  repo: https://github.com/kubernetes-sigs/kueue
+  change: Made IngressClass, PriorityClass and imagePullSecrets configurable in the KueueViz Helm chart.
+  effect: Fixed an ingress TLS secret misconfiguration that affected secure production deployments.
+  pull: { label: "Merged PR #5815", url: "https://github.com/kubernetes-sigs/kueue/pull/5815" }
+- id: kubectl-ai
+  order: 2
+  project: GoogleCloudPlatform/kubectl-ai
+  repo: https://github.com/GoogleCloudPlatform/kubectl-ai
+  change: Added Server-Sent Events (SSE) transport to its Model Context Protocol (MCP) server.
+  effect: Agents can now reach the server remotely, where it was limited to STDIO before.
+  pull: { label: "Merged PR #418", url: "https://github.com/GoogleCloudPlatform/kubectl-ai/pull/418" }
+- id: trivy-operator
+  order: 3
+  project: aquasecurity/trivy-operator
+  repo: https://github.com/aquasecurity/trivy-operator
+  change: Added _json_key service account authentication for Google Container Registry and Artifact Registry.
+  effect: Private Google Cloud registries can now be scanned for vulnerabilities.
+  pull: { label: "Merged PR #1404", url: "https://github.com/aquasecurity/trivy-operator/pull/1404" }
+- id: repo-lister
+  order: 4
+  project: btwseeu78/repo-lister
+  repo: https://github.com/btwseeu78/repo-lister
+  change: My own Go command-line tool. It lists, copies, pulls and pushes container images across registries using Kubernetes credentials.
+  effect: Every release and container image is signed and verified with Sigstore Cosign.

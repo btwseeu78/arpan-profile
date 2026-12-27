@@ -1,0 +1,65 @@
+# One entry per job. Lowest order is shown first.
+- id: rntbci
+  order: 1
+  company: Renault Nissan Technology and Business Centre India (RNTBCI)
+  role: Platform Engineer
+  dates: Jan 2025 to present
+  place: Kolkata, India
+  result: Release cycle time cut to under 4 hours
+  details:
+    - Architected and managed a multi-tenant GKE platform across 35 clusters, delivering 99.9% uptime.
+    - Implemented OpenTelemetry instrumentation across 10,000+ workloads, reducing MTTD by ~40%.
+    - Deployed Kubernetes Gateway API to manage 6,000+ routes, reducing traffic misconfigurations by ~60%.
+    - Automated GitOps delivery with Kargo, ArgoCD, Flux and Argo Rollouts, cutting release cycle time to under 4 hours.
+    - Led FinOps optimization with spot orchestration and rightsizing, cutting monthly cloud spend by ~30%.
+    - Built AI-to-infrastructure operational tooling using Model Context Protocol (MCP), cutting manual toil by ~35%.
+  tools: [Kubernetes (GKE), Gateway API, OpenTelemetry, ArgoCD, Kargo, FinOps, MCP]
+- id: accenture
+  order: 2
+  company: Accenture India
+  role: Transformation Specialist
+  dates: Sep 2021 to Dec 2024
+  place: India
+  result: 30+ services moved from on-premises to Kubernetes
+  details:
+    - Migrated 30+ services from on-premises to Kubernetes with Helm and ArgoCD, reducing environment setup time to under 2 hours.
+    - Built reusable multi-cloud Terraform modules (GCP, Azure, on-premises), cutting provisioning time by ~60%.
+    - Designed self-service developer APIs using Crossplane, reducing operations ticket volume by ~45%.
+    - Developed custom Kubernetes Operators in Golang with Kubebuilder, saving ~10 hours a week of manual operations.
+    - Deployed Open Policy Agent (OPA) cluster guardrails, achieving a 100% compliance pass rate on security audits.
+    - Implemented Datadog APM and custom dashboards, cutting MTTD by ~35% and MTTR by ~40%.
+  tools: [Kubernetes migration, Crossplane, Kubebuilder (Go), Terraform, OPA / Gatekeeper, Datadog]
+- id: pwc
+  order: 3
+  company: PwC India
+  role: Associate Cloud Engineer
+  dates: Oct 2020 to Sep 2021
+  place: India
+  result: Data platform clusters held at 99.95% availability
+  details:
+    - Operated 3 Kubernetes clusters for big data workloads processing 500GB+ daily with 99.95% availability.
+    - Built automated operational runbooks and improved incident response, cutting resolution times by ~25%.
+  tools: [Kubernetes, GCP, Data platform reliability]
+- id: tcs
+  order: 4
+  company: Tata Consultancy Services (TCS) India
+  role: Associate Cloud Engineer
+  dates: Sep 2019 to Oct 2020
+  place: India
+  result: Patch cycle for 200+ servers cut from 2 weeks to 3 days
+  details:
+    - Led a 5-member team designing Datadog monitoring across 20+ servers, reducing undetected incidents by ~45%.
+    - Created Ansible automation for fleet patching across 200+ servers, shrinking patch cycles from 2 weeks to 3 days.
+  tools: [Ansible automation, Datadog, Linux systems]
+- id: capgemini
+  order: 5
+  company: Capgemini India
+  role: Associate Consultant
+  dates: Nov 2016 to Sep 2019
+  place: India
+  result: Alert noise cut by ~40% with synthetic monitoring
+  details:
+    - Built monitoring strategies and 50+ custom alerts for McDonald's Cloud Application, reducing MTTD by ~30%.
+    - Implemented synthetic monitoring across 15+ user journeys, cutting alert noise by ~40%.
+    - Deployed internal services with Docker and Kubernetes test environments.
+  tools: [Synthetic monitoring, Docker, Kubernetes, Grafana]
