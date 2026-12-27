@@ -26,7 +26,7 @@
   start: 2025-01
   end: 2026-12
   dates: Jan 2025 to Dec 2026
-  place: Kolkata, India
+  place: Chennai, India
   summary: I architected and ran a large multi-tenant Kubernetes platform on Google Cloud.
   figures:
     - { value: ~3 days to <4 hours, label: deployment cycle time }
