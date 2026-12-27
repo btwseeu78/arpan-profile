@@ -72,7 +72,8 @@ for (let y = Math.ceil(first); y <= today - 0.75; y += 2) ticks.push({ year: y, 
         <div class="container">
           <div>
             <h1>I’m Arpan.<br />I build and run Kubernetes platforms</h1>
-            <p class="lead">Senior platform engineer in Kolkata. In 9+ years I’ve gone from writing alerts to running 35 clusters at Renault Nissan, with cloud migrations and GitOps in between.</p>
+            <p class="lead">I’m a senior platform engineer in Kolkata. I help teams run fault-tolerant platforms that stay up when something breaks, and move their services from on-premises to the cloud.</p>
+            <p class="lead">Day to day, I automate releases, make failures quick to trace, build self-service tools for developers, and keep security tight and cloud costs down.</p>
             <div class="actions">
               <a class="btn" href={`mailto:${email}`}>Email me</a>
               <a class="btn btn--quiet" href={linkedIn}>Resume on LinkedIn</a>
@@ -133,8 +134,11 @@ for (let y = Math.ceil(first); y <= today - 0.75; y += 2) ticks.push({ year: y, 
                       {data.figures.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
                     </dl>
                   )}
-                  <ul>{data.details.map((d) => <li>{d}</li>)}</ul>
-                  <p class="tools">{data.tools.join(', ')}</p>
+                  <details>
+                    <summary>What I did at {data.short}</summary>
+                    <ul>{data.details.map((d) => <li>{d}</li>)}</ul>
+                    <p class="tools">{data.tools.join(', ')}</p>
+                  </details>
                 </div>
               </article>
             ))}
