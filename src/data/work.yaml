@@ -9,12 +9,14 @@
   start: 2026-12
   dates: Dec 2026 to present
   place: Kolkata, India
-  summary: I work on cloud migration and platform automation, the same kind of work I did at Renault Nissan with a wider scope, more AI-based automation and some management.
+  summary: I am the Kubernetes and container expert for clients and Accenture-managed teams, working on cloud migration, platform automation and AI-based automation.
   details:
+    - Work directly with clients as the subject matter expert for Kubernetes and containers.
+    - Advise Accenture-managed teams as their Kubernetes and container expert.
+    - Handle hiring.
     - Move services to Kubernetes and the cloud.
     - Automate platform delivery and operations with GitOps, Helm and custom Kubernetes operators.
     - Bring AI-based automation into day-to-day platform work.
-    - Take on management responsibilities alongside the hands-on engineering.
   tools: [Kubernetes, GitOps, Helm, Kubebuilder (Go), AI-based automation]
 - id: rntbci
   order: 2
