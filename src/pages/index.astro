@@ -19,13 +19,12 @@ const linkedIn = 'https://linkedin.com/in/arpan-chatterjee-85479880';
 
 // Know-how, top layer first. The ids match the layers in public/figure/module.js.
 const layers = [
-  { id: 'security', label: 'Security', title: '100% pass rate on security audits', text: 'Open Policy Agent guardrails, CrowdStrike Falcon and Oligo.' },
-  { id: 'telemetry', label: 'Telemetry', title: '10,000+ workloads instrumented', text: 'OpenTelemetry, Datadog, Prometheus and Grafana.' },
-  { id: 'delivery', label: 'Delivery', title: 'Releases in under 4 hours', text: 'GitOps with Kargo, ArgoCD, Flux and Argo Rollouts.' },
-  { id: 'kubernetes', label: 'Kubernetes', title: '35 clusters at 99.9% uptime', text: 'GKE, Gateway API, and custom operators written in Go.' },
-  { id: 'cloud', label: 'Cloud', title: 'Google Cloud, Azure and on-premises', text: 'Terraform modules and Crossplane self-service APIs.' },
+  { id: 'security', label: 'Security' },
+  { id: 'telemetry', label: 'Observability' },
+  { id: 'delivery', label: 'GitOps and delivery' },
+  { id: 'kubernetes', label: 'Kubernetes' },
+  { id: 'cloud', label: 'Cloud and IaC' },
 ];
-const home = layers.find((l) => l.id === 'kubernetes');
 ---
 <!doctype html>
 <html lang="en">
@@ -35,7 +34,7 @@ const home = layers.find((l) => l.id === 'kubernetes');
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Arpan Chatterjee" />
-    <meta name="theme-color" content="#f1e2c9" />
+    <meta name="theme-color" content="#d8dfe7" />
     <link rel="canonical" href={url} />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <meta property="og:type" content="website" />
@@ -76,14 +75,10 @@ const home = layers.find((l) => l.id === 'kubernetes');
             </div>
           </div>
           <figure class="module">
-            <div class="stage" id="stage" data-hairline="module" role="img" aria-label="Diagram of my know-how as a module opened into five layers: cloud, Kubernetes, delivery, telemetry and security" set:html={still} />
-            <figcaption class="layer-note">
-              <strong id="layer-note-title">{home.title}</strong>
-              <span id="layer-note-text">{home.text}</span>
-            </figcaption>
+            <div class="stage" id="stage" data-hairline="module" role="img" aria-label="Diagram of my know-how as a module opened into five layers: cloud, Kubernetes, delivery, observability and security" set:html={still} />
             <div class="layers" role="group" aria-label="Choose an area of know-how">
               {layers.map((l) => (
-                <button type="button" data-layer={l.id} data-title={l.title} data-text={l.text} aria-pressed={String(l === home)}>{l.label}</button>
+                <button type="button" data-layer={l.id} aria-pressed={String(l.id === 'kubernetes')}>{l.label}</button>
               ))}
             </div>
           </figure>
